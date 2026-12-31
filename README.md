@@ -17,10 +17,12 @@
 
 You are a firefly in a very dark forest, and your glow is slowly fading. Drifting sparks keep you bright. The brighter you are, the farther you see, and the more moths notice you. Hold **Dim** to fold your light away and slip past them.
 
-Somewhere in the same forest, a fairy's light is going out. Gather twenty sparks and she will call to you. Follow the violet lights, and give her yours.
+Somewhere in the same forest, a fairy's light is going out. Gather twenty sparks and she will call to you. Follow the violet lights, and give her yours. When she wakes, so does the forest: night turns to morning, flowers open around her, and birds fly in to the branches.
 
 <p align="center">
   <img src="media/fairy.webp" alt="A fairy in a long green dress with clear veined wings standing on a glowing toadstool beside the firefly" width="88%">
+  <br><br>
+  <img src="media/morning.webp" alt="Golden morning in the forest: bluebirds perched on blossoming branches, a bank of flowers, and the fairy hovering above her toadstool" width="88%">
 </p>
 
 <p align="center">
@@ -60,10 +62,12 @@ The sea changes as you sink through it.
   <img src="media/trench.webp" alt="Black rock split by glowing orange cracks" width="44%">
 </p>
 
-Three fragments of an ancient map lie on the way down, each sealed in a glass bottle. After a ping, a glint at the edge of the screen points to the nearest one. Put the map together and it marks the **Heart of the Abyss**, on the sea floor at the very bottom.
+Three fragments of an ancient map lie on the way down, each sealed in a glass bottle. After a ping, a glint at the edge of the screen points to the nearest one. Put the map together and it marks the **Heart of the Abyss**, on the sea floor at the very bottom. Open it, and a wave of light climbs the whole trench to the surface, healing every creature that hunted you.
 
 <p align="center">
   <img src="media/heart.webp" alt="A deep blue pearl with a green rim glowing inside an open shell on the floor of the trench" width="88%">
+  <br><br>
+  <img src="media/wave.webp" alt="A wave of light rising through the trench, with anglerfish turned calm and blue beneath it" width="88%">
 </p>
 
 Now and then the sonar finds an eye larger than you are. Stay quiet while it looks.
@@ -77,14 +81,14 @@ The sea also has gifts:
 | **Trident** | Glows emerald. For twelve seconds nothing can hurt you, and your pings drive everything away |
 | **Oxygen Bloom** | A closed pink flower with a yellow light inside. It fills your air |
 | **Coral Armour** | Living coral grows over the hull and takes the next two hits |
-| **Manta Wings** | Clamps lock onto a rune-marked manta ray, and it tows you along the route on your map |
+| **Manta Wings** | Two lines hook to the wingtips of a rune-marked manta ray, and it tows you along the route on your map |
 
 <p align="center">
   <img src="media/trident.webp" alt="The submarine approaching a glowing emerald trident" width="88%">
 </p>
 
 <p align="center">
-  <img src="media/manta.webp" alt="A manta ray covered in glowing runes towing the submarine through a cave" width="88%">
+  <img src="media/manta.webp" alt="A manta ray covered in glowing runes towing the submarine on two thin lines" width="88%">
 </p>
 
 ## Shadowbound
