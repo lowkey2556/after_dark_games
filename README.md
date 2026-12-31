@@ -17,29 +17,56 @@
 
 You are a firefly in a very dark forest, and your glow is slowly fading. Drifting sparks keep you bright. The brighter you are, the farther you see, and the more moths notice you. Hold **Dim** to fold your light away and slip past them.
 
+Somewhere in the same forest, a fairy's light is going out. Gather twenty sparks and she will call to you. Follow the violet lights, and give her yours.
+
+<p align="center">
+  <img src="media/fairy.webp" alt="A fairy with pink and violet wings hovering over a glowing toadstool beside the firefly" width="88%">
+</p>
+
 <p align="center">
   <img src="media/flight.webp" alt="The firefly flying between trees and collecting sparks" width="88%">
 </p>
 
 ## Abyss
 
-You are a submarine in complete darkness, and something is listening. Every sonar pulse shows you the cave for a moment, and tells everything in it where you were. Ping, then move. Find orange tanks for air, slip through the shipwrecks, and keep going down.
+You are a submarine in complete darkness, and something is listening. Every sonar pulse shows you the cave for a moment, and tells everything in it where you were. Ping, then move. Find orange tanks for air, and keep going down.
 
 <p align="center">
   <img src="media/title.webp" alt="The word Abyss held by green tentacles while a sonar pulse passes behind it" width="88%">
 </p>
 
-Three fragments of an ancient map lie near the start, each sealed in a glass bottle. After a ping, a glint at the edge of the screen points to the nearest one. Put the map together and it marks the **Heart of the Abyss**, on the sea floor at the very bottom.
+The sea changes as you sink through it.
+
+| Depth | |
+|:--|:--|
+| **0 m** | **Twilight Waters.** Fading sunlight and schools of fish |
+| **500 m** | **The Midnight Zone.** No light except what lives there |
+| **1,500 m** | **The Graveyard.** Sunken ships and abandoned submarines |
+| **2,500 m** | **Crystal Caverns.** Glowing minerals and narrow tunnels |
+| **4,000 m** | **The Bone Fields.** Skeletons of things far too large |
+| **6,000 m** | **The Void.** Almost nothing to see, and something to hear |
+| **8,000 m** | **The Trench.** Fire in the rock, and the Heart of the Abyss |
 
 <p align="center">
-  <img src="media/heart.webp" alt="A giant shell ringed with runes, open around a glowing teal pearl" width="88%">
+  <img src="media/twilight.webp" alt="Sunbeams, coral and fish near the surface" width="44%">
+  <img src="media/midnight.webp" alt="Glowing plants and jellyfish in black water" width="44%">
+</p>
+<p align="center">
+  <img src="media/wreck.webp" alt="A broken ship in murky green water" width="44%">
+  <img src="media/caverns.webp" alt="Violet and teal crystals lining a narrow tunnel" width="44%">
+</p>
+<p align="center">
+  <img src="media/bones.webp" alt="A giant skull and ribs filling the water" width="44%">
+  <img src="media/trench.webp" alt="Black rock split by glowing orange cracks" width="44%">
+</p>
+
+Three fragments of an ancient map lie on the way down, each sealed in a glass bottle. After a ping, a glint at the edge of the screen points to the nearest one. Put the map together and it marks the **Heart of the Abyss**, on the sea floor at the very bottom.
+
+<p align="center">
+  <img src="media/heart.webp" alt="A giant shell marked with runes on the floor of the trench" width="88%">
 </p>
 
 Now and then the sonar finds an eye larger than you are. Stay quiet while it looks.
-
-<p align="center">
-  <img src="media/wreck.webp" alt="A sonar pulse revealing a broken shipwreck, jellyfish and the cave walls" width="88%">
-</p>
 
 Electric eels hear you too. They crackle red for a second, then strike where the sound came from.
 
@@ -78,9 +105,9 @@ When the clouds glow, lightning is close. The street turns violet where it will 
 
 | | Touch | Mouse | Keyboard |
 |:--|:--|:--|:--|
-| **Last Light** | Drag to fly, hold **Dim** | Move to fly, hold to dim | Arrows or WASD, <kbd>Space</kbd> to dim |
-| **Abyss** | Drag to steer, tap or hold **Ping** | Move to steer, click or hold to ping | Arrows or WASD, <kbd>Space</kbd> to ping |
-| **Shadowbound** | Drag the sky for the moon, the street to creep | Drag the moon, hold on the street to creep | WASD for the moon, arrows to creep |
+| **Last Light** | Stick to fly, hold **Dim** | Move to fly, hold to dim | Arrows or WASD, <kbd>Space</kbd> to dim |
+| **Abyss** | Stick to steer, tap or hold **Ping** | Move to steer, click or hold to ping | Arrows or WASD, <kbd>Space</kbd> to ping |
+| **Shadowbound** | Stick to creep, drag anywhere else for the moon | Drag the moon, hold on the street to creep | WASD for the moon, arrows to creep |
 
 <kbd>P</kbd> pauses and <kbd>M</kbd> mutes. The games also pause themselves when you look away.
 
