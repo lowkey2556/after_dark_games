@@ -1,55 +1,75 @@
 <p align="center">
-  <img src="media/banner.jpg" alt="Last Light: a firefly glowing among tall trees, ferns and teal mushrooms at night" width="100%">
+  <img src="media/banner.jpg" alt="The home screen: a firefly in a forest, a submarine beside a giant eye, and a shadow creature under a full moon" width="100%">
 </p>
 
-<h1 align="center">Last Light ✨</h1>
+<h1 align="center">After Dark 🌃</h1>
 
 <p align="center">
-  <em>You are a small firefly in a very dark forest.<br>
-  Your glow is all you have, and it is slowly fading.</em>
+  <em>Three small games for late at night.<br>
+  Pick a light, or pick the dark.</em>
 </p>
+
+## Last Light ✨
+
+You are a firefly in a very dark forest, and your glow is slowly fading. Drifting sparks keep you bright. The brighter you are, the farther you see, and the more moths notice you. Hold **Dim** to fold your light away and slip past them.
 
 <p align="center">
   <img src="media/flight.webp" alt="The firefly flying between trees and collecting sparks" width="88%">
 </p>
 
-## The game
+## Abyss
 
-Drifting sparks keep you bright. The brighter you are, the farther you see, and the more moths notice you. Hold **Dim** to fold your light away and slip past them.
+You are a submarine in complete darkness, and something is listening. Every sonar pulse shows you the cave for a moment, and tells everything in it where you were. Ping, then move. Find orange tanks for air, slip through the shipwrecks, and see how deep you can go.
 
-A round lasts about two minutes. Then the forest goes quiet, shows you how long you lasted, and lets you try again with one tap.
+Now and then the sonar finds an eye larger than you are. Stay quiet while it looks.
 
 <p align="center">
-  <img src="media/title.webp" alt="Title screen on a phone" width="30%">
-  &nbsp;
-  <img src="media/moths.webp" alt="Three moths closing in on the firefly" width="30%">
-  &nbsp;
-  <img src="media/end.webp" alt="End screen showing the time and best score" width="30%">
+  <img src="media/wreck.webp" alt="A sonar pulse revealing a broken shipwreck, jellyfish and the cave walls" width="88%">
 </p>
 
-## How to fly 🌃
+A golden trident drifts through the caves. Absorb it and for twelve seconds nothing can hurt you, and your pings drive the listeners away.
 
-| | Fly | Dim your light |
-|:--|:--|:--|
-| **Touch** | Drag anywhere | Hold **Dim**, or a second finger |
-| **Mouse** | Move the pointer | Hold the button |
-| **Keyboard** | Arrow keys or WASD | Hold <kbd>Space</kbd> or <kbd>Shift</kbd> |
+<p align="center">
+  <img src="media/trident.webp" alt="The submarine approaching a glowing golden trident" width="88%">
+</p>
 
-<kbd>P</kbd> pauses and <kbd>M</kbd> mutes. The game also pauses itself when you look away.
+## Shadowbound
 
-## Play it
+You are a scrap of shadow in a gothic city, and moonlight burns. Drag the moon across the sky and every shadow in the street swings with it. Line up houses, trees, statues and passing carriages into a path, and reach the forest gate before sunrise.
 
-Download [`index.html`](index.html) and open it in any modern browser. That one file is the whole game: nothing to install, nothing to load, and it works offline.
+<p align="center">
+  <img src="media/street.webp" alt="The shadow creature hiding beneath a tree as a carriage passes" width="88%">
+</p>
+
+When the clouds glow, lightning is close. The street turns violet where it will strike, so find another place to hide.
+
+<p align="center">
+  <img src="media/lightning.webp" alt="Lightning flooding the street with light" width="88%">
+</p>
+
+## Controls
+
+| | Touch | Mouse | Keyboard |
+|:--|:--|:--|:--|
+| **Last Light** | Drag to fly, hold **Dim** | Move to fly, hold to dim | Arrows or WASD, <kbd>Space</kbd> to dim |
+| **Abyss** | Drag to steer, tap or hold **Ping** | Move to steer, click or hold to ping | Arrows or WASD, <kbd>Space</kbd> to ping |
+| **Shadowbound** | Drag the sky for the moon, the street to creep | Drag the moon, hold on the street to creep | WASD for the moon, arrows to creep |
+
+<kbd>P</kbd> pauses and <kbd>M</kbd> mutes. The games also pause themselves when you look away.
+
+## Play 🌠
+
+Download [`index.html`](index.html) and open it in any modern browser. That one file is all three games: nothing to install, nothing to load, and it works offline.
 
 <details>
-<summary><b>What makes the forest glow</b></summary>
+<summary><b>How it is made</b></summary>
 <br>
 
-- Every tree, fern, moth and mushroom is painted with code when the game opens. There are no image files inside it.
-- WebGL 2 lights six layers of forest from the firefly's position. Bark and leaves catch the light, and trunks throw soft shadows into the fog behind them.
-- Moth wings are hinged and flexible, with a quick downstroke, a slower lift and the odd glide.
-- The wind, crickets, owl and chimes are synthesised as you play.
-- If frames run slow, the game lowers its resolution and effects until it is smooth again.
+- The forest, the caves and the city are painted with code when a game opens, then lit with WebGL 2. The only pictures inside the file are three small scenes from the games, used on the home screen.
+- In Abyss, each pulse casts 512 rays through the cave, so rocks really do block it and hide what is behind them.
+- In Shadowbound, every shadow is projected from the shape of the thing that casts it, and the rules use those same shapes. If it looks dark, it is safe.
+- All wind, water, bells, sonar and thunder are synthesised as you play.
+- If frames run slow, the games lower their resolution and effects until they are smooth again.
 
 </details>
 
