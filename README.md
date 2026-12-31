@@ -20,7 +20,7 @@ You are a firefly in a very dark forest, and your glow is slowly fading. Driftin
 Somewhere in the same forest, a fairy's light is going out. Gather twenty sparks and she will call to you. Follow the violet lights, and give her yours.
 
 <p align="center">
-  <img src="media/fairy.webp" alt="A fairy with pink and violet wings hovering over a glowing toadstool beside the firefly" width="88%">
+  <img src="media/fairy.webp" alt="A fairy in a long green dress with clear veined wings standing on a glowing toadstool beside the firefly" width="88%">
 </p>
 
 <p align="center">
@@ -32,7 +32,7 @@ Somewhere in the same forest, a fairy's light is going out. Gather twenty sparks
 You are a submarine in complete darkness, and something is listening. Every sonar pulse shows you the cave for a moment, and tells everything in it where you were. Ping, then move. Find orange tanks for air, and keep going down.
 
 <p align="center">
-  <img src="media/title.webp" alt="The word Abyss held by green tentacles in deep blue water" width="88%">
+  <img src="media/title.webp" alt="The word Abyss held by green tentacles, with sunbeams above and dark ridges below" width="88%">
 </p>
 
 The sea changes as you sink through it.
@@ -63,7 +63,7 @@ The sea changes as you sink through it.
 Three fragments of an ancient map lie on the way down, each sealed in a glass bottle. After a ping, a glint at the edge of the screen points to the nearest one. Put the map together and it marks the **Heart of the Abyss**, on the sea floor at the very bottom.
 
 <p align="center">
-  <img src="media/heart.webp" alt="A dark green pearl glowing inside an open shell on the floor of the trench" width="88%">
+  <img src="media/heart.webp" alt="A deep blue pearl with a green rim glowing inside an open shell on the floor of the trench" width="88%">
 </p>
 
 Now and then the sonar finds an eye larger than you are. Stay quiet while it looks.
