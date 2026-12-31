@@ -80,7 +80,7 @@ The sea also has gifts:
 |:--|:--|
 | **Trident** | Glows emerald. For twelve seconds nothing can hurt you, and your pings drive everything away |
 | **Oxygen Bloom** | A closed pink flower with a yellow light inside. It fills your air |
-| **Coral Armour** | Living coral grows over the hull and takes the next two hits |
+| **Coral Armour** | For ten seconds, living coral covers the hull and takes up to two hits |
 | **Manta Wings** | Two lines hook to the wingtips of a rune-marked manta ray, and it tows you along the route on your map |
 
 <p align="center">

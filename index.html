@@ -63,7 +63,7 @@ body:not(.muted) .cross{display:none}
 #title .leave{position:absolute;top:max(8px,env(safe-area-inset-top));left:max(2px,env(safe-area-inset-left));margin:0}
 #pips{display:flex;justify-content:center;gap:7px;margin-top:10px}
 #pips i{width:16px;height:5px;border-radius:3px;background:var(--hot);box-shadow:0 0 8px var(--halo);transition:opacity .4s,background .4s}#pips i.gone{background:#cfe9e5;opacity:.18;box-shadow:none}
-#pips i.coral{background:#ff8a5c;box-shadow:0 0 8px #ff6a4a90}
+@keyframes ebb{50%{opacity:.2}}#pips.fade i.coral{animation:ebb .5s infinite}#pips i.coral{background:#ff8a5c;box-shadow:0 0 8px #ff6a4a90}
 #map{position:absolute;inset:auto;left:max(14px,env(safe-area-inset-left));bottom:max(22px,calc(env(safe-area-inset-bottom) + 10px));width:98px;height:142px;pointer-events:none;filter:drop-shadow(0 5px 14px #000a)}
 @media (min-width:900px) and (min-height:600px){#map{width:128px;height:185px}}
 @media (max-height:460px){#map{width:76px;height:110px;bottom:14px}#stick{width:116px;height:116px;bottom:14px}#stick::before{inset:11px;-webkit-mask:radial-gradient(circle,#0000 43px,#000 44px);mask:radial-gradient(circle,#0000 43px,#000 44px)}}
@@ -1533,9 +1533,9 @@ function emit(x,y,power,kind=0){let i=pulses.findIndex(p=>!p.on);if(i<0){i=0;pul
   pulses[i]={on:true,x,y,r:0,max:max_,w:lerp(.85,1.25,power),kind,heard:new Set()};return pulses[i]}
 function repel(h,x,y){const d=hypot(h.x-x,h.y-y)||1;h.st=3;h.t=5.5;h.vx=(h.x-x)/d*430;h.vy=(h.y-y)/d*430;h.lit=1;for(let i=0;i<10;i++)spark(h.x+rand(-60,60),h.y+rand(-30,30),(h.x-x)/d*120+rand(-60,60),(h.y-y)/d*120+rand(-60,60))}
 /* ---- the map, the Heart and the gifts of the sea ---- */
-const HY=-21000,POW=12,RIDE=7.5;let HX=0;
+const HY=-21000,POW=12,RIDE=7.5,CORAL=10;let HX=0;
 const reseed=()=>{salt=rand(1,90);HX=pathX(HY+190)};
-let bottles=[],found=0,blooms=[],eels=[],armour=0,armA=0,ride=null,gone=null,bag=[],guide=null,won=false,wv=null,runT=0,heart={r:0,o:0,p:0},nag=0,seenEel=false,seenDrift=false;
+let bottles=[],found=0,blooms=[],eels=[],armour=0,armA=0,armT=0,ride=null,gone=null,bag=[],guide=null,won=false,wv=null,runT=0,heart={r:0,o:0,p:0},nag=0,seenEel=false,seenDrift=false;
 const lost=()=>!won&&(S.state==='dying'||S.state==='over');
 const sparks=[],GEM=[[.30,1.5,.72],[.7,1.5,1.05]],spark=(x,y,vx,vy,c)=>{if(sparks.length<260)sparks.push({x,y,vx,vy,l:0,m:rand(.7,1.9),s:rand(3,7),c:c||GEM[rand()<.7?0:1]})};
 const burst=(x,y,n,v,cs)=>{for(let i=0;i<n;i++){const a=rand(7),k=rand(v*.2,v);spark(x+rand(-10,10),y+rand(-10,10),cos(a)*k,sin(a)*k,cs[floor(rand(cs.length))])}};
@@ -1543,7 +1543,7 @@ const goal=()=>{if(found===3)return{x:HX,y:HY+120,h:1};let b=null,d=1e9;for(cons
 // can the sub swim from the main passage to here?
 const linked=(tx,ty)=>{const D=30,W=61,H=33,s=new Uint8Array(W*H),ox=(tx+pathX(ty))/2-30*D,oy=ty-16*D,c=(x,y)=>[clamp(round_((x-ox)/D),0,W-1),clamp(round_((y-oy)/D),0,H-1)],g=c(tx,ty),q=[c(pathX(ty),ty)];for(let a=0;a<q.length;a++){const[i,j]=q[a];if(hypot(i-g[0],j-g[1])<2)return true;for(const[x,y]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=i+x,Y=j+y;if(X<0||Y<0||X>=W||Y>=H||s[Y*W+X])continue;s[Y*W+X]=1;if(rock(ox+X*D,oy+Y*D)>32)q.push([X,Y])}}return false};
 const bottleAt=k=>{const y=-k*760-300;if(y<HY+700)return open(HX+rand(-190,190),HY+rand(240,380),60)||[HX,HY+300];const c=chamber(k);for(let i=0;i<8;i++){const q=open(c.x+rand(-110,110),c.y+rand(-110,110),58);if(q&&linked(q[0],q[1]))return q}return[pathX(y),y]};
-function newQuest(){bottles=[4,9,18].map((k,i)=>{const q=bottleAt(k);return{i,x:q[0],y:q[1],p:rand(9),g:0}});found=0;blooms=[];eels=[];armour=armA=0;ride=gone=guide=null;bag=[];won=false;wv=null;runT=0;heart={r:0,o:0,p:0};nag=0;seenEel=seenDrift=false;sparks.length=0;$('end').classList.remove('high');buildMap()}
+function newQuest(){bottles=[4,9,18].map((k,i)=>{const q=bottleAt(k);return{i,x:q[0],y:q[1],p:rand(9),g:0}});found=0;blooms=[];eels=[];armour=armA=armT=0;ride=gone=guide=null;bag=[];won=false;wv=null;runT=0;heart={r:0,o:0,p:0};nag=0;seenEel=seenDrift=false;sparks.length=0;$('end').classList.remove('high');buildMap()}
 
 /* the chart is drawn from the real caves */
 const MW=208,MH=312,mapX=x=>MW*(.5+x/2300),mapY=y=>10+(MH-26)*clamp(y/HY);let chart=null,mapT=0,pieces=[{a:0,on:false},{a:0,on:false},{a:0,on:false}];
@@ -1563,10 +1563,10 @@ function drawMap(){const el=$('map');if(!el||!chart)return;const c=el.getContext
 const GC=[[.14,1,.48],[1,.48,.30],[.36,.72,1]];
 function take(t){const n=t.k;triNext=rand(13,21);tri=null;hit=0;
   if(n===0){burst(t.x,t.y,60,340,GEM);pow=POW;o2=min(1,o2+.15);sTrident(1);S.tip('The trident is yours. Your pings drive them away.',4);ping(1)}
-  else if(n===1){burst(t.x,t.y,46,260,[[1.5,.62,.36],[1.5,.55,.95],[1.4,1,.45]]);armour=2;armA=0;pips();sCoral();S.tip('Coral armour. It takes the next two hits for you.',4)}
+  else if(n===1){burst(t.x,t.y,46,260,[[1.5,.62,.36],[1.5,.55,.95],[1.4,1,.45]]);armour=2;armA=0;armT=CORAL;pips();sCoral();S.tip('Coral armour, for a few seconds. It takes two hits for you.',3.6)}
   else{burst(t.x,t.y,30,220,[[.5,1,1.6],[.8,1.2,1.5]]);ride={t:0,x:t.x,y:t.y,r:0,th:t.th,ro:t.ro,ph:t.ph,fl:t.fl,ox:t.x-sub.x,oy:t.y-sub.y};charge=-1;sManta();S.tip('The manta knows the way. Hold on.',3.4)}}
 function stepQuest(dt){const play=S.state==='play';
-  if(pow>0&&(pow=max(0,pow-dt))===0)$('sub').textContent='';gold+=((pow>.6?1:0)-gold)*min(1,dt*3.2);armA=min(1,armA+dt/1.1);
+  if(pow>0&&(pow=max(0,pow-dt))===0)$('sub').textContent='';gold+=((pow>.6?1:0)-gold)*min(1,dt*3.2);armA=min(1,armA+dt/1.1);if(armT>0&&S.state==='play'){armT-=dt;$('pips').classList.toggle('fade',armour>0&&armT<2.5);if(armT<=0){armT=0;$('pips').classList.remove('fade');if(armour>0){armour=0;pips();burst(sub.x,sub.y,34,150,[[1.5,.62,.36],[1.5,.55,.95],[1.4,1,.45]]);sCoral()}}}
   if(play){runT+=dt;if(pow>0){$('sub').textContent='Trident '+Math.ceil(pow)+' s';if(rand()<dt*26){const a=rand(7);spark(sub.x+cos(a)*56,sub.y+sin(a)*36,-sin(a)*60+sub.vx*.6,cos(a)*50+sub.vy*.6)}}
     if(!tri&&!ride&&(triNext-=dt)<0){if(!bag.length)bag=[0,1,2].sort(()=>rand()-.5);let q=null;for(let i=0;i<8&&!q;i++){const y=max(HY+260,sub.y-rand(360,600));q=open(pathX(y)+rand(-150,150),y,64)}if(q&&(sub.y>HY+1500||bag[0]!==2)){tri={k:bag.shift(),x:q[0],y:q[1],vx:0,vy:0,p:rand(9),t:0,f:1};sTrident(.4)}else{triNext=2;bag.shift()}}
     if((mapT-=dt)<0){mapT=.09;drawMap()}for(const p of pieces)if(p.on)p.a=min(1,p.a+dt/1.1)}
@@ -1669,8 +1669,8 @@ const lair=y=>{for(let i=0;i<9;i++){const q=open(pathX(y)+rand(-440,440),y+rand(
 const round_=Math.round,addEel=(x,y)=>{const s=rand(.9,1.2);eels.push({x,y,hx:x,hy:y,vx:0,vy:0,st:0,t:0,ph:rand(9),lit:0,chg:0,zap:0,s,tx:0,ty:0,pts:Array.from({length:17},(_,i)=>[x-i*15*s,y])})};
 function start(){reseed();sub.x=pathX(-40);sub.y=-40;sub.vx=sub.vy=0;o2=shownO2=1;hull=3;charge=-1;cool=0;hit=shake=inv=0;dead=0;eye=null;eyeNext=34;beastNext=11;seenEye=seenHunter=false;tri=null;triNext=10;pow=gold=0;$('sub').textContent='';newQuest();hunters=[];jellies=[];tanks=[];wrecks=[];shoals=[];beasts=[];bubbles=[];pulses=[];spawnY=-240;props=[];buildFar();zSeen=-1;S.fade=.12;pips();fillGrid(sub.x,sub.y,true);cam.x=sub.x-K.VW/2;cam.y=sub.y-K.VH*.55;populate();setTimeout(()=>!life.over&&S.state==='play'&&ping(.7),350);
   S.tip(coarse?'Steer with the stick. Tap Ping to see.':'Mouse or arrows to steer. Click or Space to ping.',4,['Three glass bottles lie on the way down. Each holds a piece of a map.','After a ping, watch the edge of the screen. It glints toward the nearest one.','Orange tanks and pink flowers give you air'])}
-const pips=()=>{[...$('pips').children].forEach((e,i)=>{if(i<3)e.classList.toggle('gone',i>=hull);else e.remove()});for(let i=0;i<armour;i++){const e=document.createElement('i');e.className='coral';$('pips').append(e)}};
-function wound(from,big){if(inv>0||pow>0||ride||S.state!=='play')return;if(armour>0){armour--;inv=2.2;pips();shake=calm?0:.8;burst(sub.x,sub.y,46,300,[[1.5,.62,.36],[1.5,.55,.95],[1.4,1,.45]]);sCrash(false);sCoral();S.tip(armour?'The coral took it. One layer left.':'The last of the coral is gone.',2.6);return}hull--;inv=3.4;hit=1;shake=calm?0:big?1.8:1;pips();const a=from?atan2(sub.y-from.y,sub.x-from.x):rand(6);sub.vx+=cos(a)*330;sub.vy+=sin(a)*330;sCrash(big);for(let i=0;i<34;i++)bubble(sub.x+rand(-24,24),sub.y+rand(-14,14),rand(2,8),rand(-90,90),rand(-40,120));if(hull<=0){why='The hull gave way at';die()}}
+const pips=()=>{if(!armour)$('pips').classList.remove('fade');[...$('pips').children].forEach((e,i)=>{if(i<3)e.classList.toggle('gone',i>=hull);else e.remove()});for(let i=0;i<armour;i++){const e=document.createElement('i');e.className='coral';$('pips').append(e)}};
+function wound(from,big){if(inv>0||pow>0||ride||S.state!=='play')return;if(armour>0){armour--;inv=2.2;if(!armour)armT=0;$('pips').classList.toggle('fade',armour>0&&armT>0&&armT<2.5);pips();shake=calm?0:.8;burst(sub.x,sub.y,46,300,[[1.5,.62,.36],[1.5,.55,.95],[1.4,1,.45]]);sCrash(false);sCoral();S.tip(armour?'The coral took it. One layer left.':'The last of the coral is gone.',2.6);return}hull--;inv=3.4;hit=1;shake=calm?0:big?1.8:1;pips();const a=from?atan2(sub.y-from.y,sub.x-from.x):rand(6);sub.vx+=cos(a)*330;sub.vy+=sin(a)*330;sCrash(big);for(let i=0;i<34;i++)bubble(sub.x+rand(-24,24),sub.y+rand(-14,14),rand(2,8),rand(-90,90),rand(-40,120));if(hull<=0){why='The hull gave way at';die()}}
 function die(){dead=0;pow=0;$('sub').textContent='';S.go('dying');sDie();charge=-1}
 const bubble=(x,y,r,vx=0,vy=0)=>{if(bubbles.length<240)bubbles.push({x,y,r,vx,vy,l:0,m:rand(1.4,3.6),p:rand(9)})};
 
@@ -1856,7 +1856,7 @@ function draw(){
     const off=lost()?max(0,1-dead/1.3)*(.5+.5*sin(dead*40)*sin(dead*17)):1,x=X(sub.x),y=Y(sub.y)+sin(T*1.3)*2,fx=abs(sub.face)<.12?.12:sub.face,r=sub.rot,b=(.36+.50*off)*(inv>0&&S.state==='play'?.65+.35*sin(T*30):1),w=100,h=57.5;
     if(ride)drawRide(x,y,r,fx);const pr=[x-fx*47*cos(r),y-47*fx*sin(r)];for(let i=0;i<3;i++){const a=T*(9+hypot(sub.vx,sub.vy)*.12)+i*PI/3*2,l=17*sin(a);K.line(pr[0],pr[1]-l,pr[0],pr[1]+l,3.4,3.4,.30*b,.22*b,.12*b,.8)}
     K.part(atl.sub,x,y,w,h,.52,.47,r,fx,b*1.05,b*.98,b*.9,1,1.2);
-    if(armour>0){const e=.7+.3*(1-(1-armA)**3),a=min(1,armA*2.5);K.part(atl.c1,x,y,w*1.1*e,h*1.2*e,.52,.465,r,fx,.42,.38,.38,a,1.1);if(armour>1)K.part(atl.c2,x,y,w*1.1*e,h*1.2*e,.52,.465,r,fx,.42,.38,.38,a,1.1);for(let i=0;i<9;i++){const q=i*2.4,X0=cos(q)*46*fx,Y0=sin(q)*22,k=a*(.3+.3*sin(T*2+i*1.9));K.dot(x+X0*cos(r)-Y0*sin(r),y+X0*sin(r)+Y0*cos(r),5,1.4*k,(i%2?.9:.45)*k,(i%2?.5:.8)*k)}}
+    if(armour>0){const e=.7+.3*(1-(1-armA)**3),w_=armT>0&&armT<2.5?1-armT/2.5:0,a=min(1,armA*2.5)*(1-w_*(.35+.35*sin(T*(9+7*w_))));K.part(atl.c1,x,y,w*1.1*e,h*1.2*e,.52,.465,r,fx,.42,.38,.38,a,1.1);if(armour>1)K.part(atl.c2,x,y,w*1.1*e,h*1.2*e,.52,.465,r,fx,.42,.38,.38,a,1.1);for(let i=0;i<9;i++){const q=i*2.4,X0=cos(q)*46*fx,Y0=sin(q)*22,k=a*(.3+.3*sin(T*2+i*1.9));K.dot(x+X0*cos(r)-Y0*sin(r),y+X0*sin(r)+Y0*cos(r),5,1.4*k,(i%2?.9:.45)*k,(i%2?.5:.8)*k)}}
     const c=cos(r),s=sin(r);for(const[px,q]of[[.805,15],[.645,9],[.51,9],[.33,7]]){const X0=(px-.52)*w*fx;K.dot(x+X0*c,y+X0*s,q,.42*off,.25*off,.07*off)}
     const lx=x+fx*35*c,ly=y+35*fx*s-17;K.dot(x+fx*34*c-s*0,y+34*fx*s-18,12,1.2*off,.9*off,.45*off);K.dot(x,y,120,.05*off,.034*off,.014*off);
     if(charge>=0){const q=30+56*(1-charge);K.dot(x,y,q*1.7,.12+.25*charge,.55+.5*charge,.8+.5*charge,0,3);K.dot(x,y,70,.02+.05*charge,.12*charge+.03,.18*charge+.04)}}
