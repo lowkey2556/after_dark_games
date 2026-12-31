@@ -67,7 +67,7 @@ Three fragments of an ancient map lie on the way down, each sealed in a glass bo
 <p align="center">
   <img src="media/heart.webp" alt="A deep blue pearl with a green rim glowing inside an open shell on the floor of the trench" width="88%">
   <br><br>
-  <img src="media/wave.webp" alt="A wave of light rising through the trench, with anglerfish turned calm and blue beneath it" width="88%">
+  <img src="media/wave.webp" alt="A wave of light rising through the trench as the red fades out of an electric eel" width="88%">
 </p>
 
 Now and then the sonar finds an eye larger than you are. Stay quiet while it looks.
