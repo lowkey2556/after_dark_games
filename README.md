@@ -9,6 +9,10 @@
   Pick a light, or pick the dark.</em>
 </p>
 
+<p align="center">
+  <a href="https://lowkey2556.github.io/after_dark_games/"><b>Play now</b></a>
+</p>
+
 ## Last Light ✨
 
 You are a firefly in a very dark forest, and your glow is slowly fading. Drifting sparks keep you bright. The brighter you are, the farther you see, and the more moths notice you. Hold **Dim** to fold your light away and slip past them.
@@ -82,7 +86,7 @@ When the clouds glow, lightning is close. The street turns violet where it will 
 
 ## Play 🌠
 
-Download [`index.html`](index.html) and open it in any modern browser. That one file is all three games: nothing to install, nothing to load, and it works offline.
+[Play in your browser](https://lowkey2556.github.io/after_dark_games/), on a phone or a laptop. Or download [`index.html`](index.html) and open it in any modern browser. That one file is all three games: nothing to install, nothing to load, and it works offline.
 
 <details>
 <summary><b>How it is made</b></summary>
