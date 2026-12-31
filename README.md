@@ -19,7 +19,17 @@ You are a firefly in a very dark forest, and your glow is slowly fading. Driftin
 
 ## Abyss
 
-You are a submarine in complete darkness, and something is listening. Every sonar pulse shows you the cave for a moment, and tells everything in it where you were. Ping, then move. Find orange tanks for air, slip through the shipwrecks, and see how deep you can go.
+You are a submarine in complete darkness, and something is listening. Every sonar pulse shows you the cave for a moment, and tells everything in it where you were. Ping, then move. Find orange tanks for air, slip through the shipwrecks, and keep going down.
+
+<p align="center">
+  <img src="media/title.webp" alt="The word Abyss held by green tentacles while a sonar pulse passes behind it" width="88%">
+</p>
+
+Three fragments of an ancient map lie near the start, each sealed in a glass bottle. After a ping, a glint at the edge of the screen points to the nearest one. Put the map together and it marks the **Heart of the Abyss**, on the sea floor at the very bottom.
+
+<p align="center">
+  <img src="media/heart.webp" alt="A giant shell ringed with runes, open around a glowing teal pearl" width="88%">
+</p>
 
 Now and then the sonar finds an eye larger than you are. Stay quiet while it looks.
 
@@ -27,10 +37,23 @@ Now and then the sonar finds an eye larger than you are. Stay quiet while it loo
   <img src="media/wreck.webp" alt="A sonar pulse revealing a broken shipwreck, jellyfish and the cave walls" width="88%">
 </p>
 
-A golden trident drifts through the caves. Absorb it and for twelve seconds nothing can hurt you, and your pings drive the listeners away.
+Electric eels hear you too. They crackle red for a second, then strike where the sound came from.
+
+The sea also has gifts:
+
+| | |
+|:--|:--|
+| **Trident** | Glows emerald. For twelve seconds nothing can hurt you, and your pings drive everything away |
+| **Oxygen Bloom** | A closed pink flower with a yellow light inside. It fills your air |
+| **Coral Armour** | Living coral grows over the hull and takes the next two hits |
+| **Manta Wings** | Clamps lock onto a rune-marked manta ray, and it tows you along the route on your map |
 
 <p align="center">
-  <img src="media/trident.webp" alt="The submarine approaching a glowing golden trident" width="88%">
+  <img src="media/trident.webp" alt="The submarine approaching a glowing emerald trident" width="88%">
+</p>
+
+<p align="center">
+  <img src="media/manta.webp" alt="A manta ray covered in glowing runes towing the submarine through a cave" width="88%">
 </p>
 
 ## Shadowbound
